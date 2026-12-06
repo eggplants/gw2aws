@@ -635,7 +635,11 @@ class TotpProvider:
     def __init__(self, totp_url: str = "", prompt: Callable[[], str] | None = None) -> None:
         self._totp: pyotp.TOTP | None = None
         if totp_url:
-            parsed = pyotp.parse_uri(totp_url)
+            try:
+                parsed = pyotp.parse_uri(totp_url)
+            except Exception as exc:
+                msg = f"Configured totp_url is not usable: {exc}"
+                raise ValueError(msg) from exc
             if not isinstance(parsed, pyotp.TOTP):
                 msg = "Configured totp_url is not a TOTP otpauth:// URL."
                 raise ValueError(msg)

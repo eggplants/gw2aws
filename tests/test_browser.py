@@ -13,7 +13,7 @@ import pytest
 from gw2aws import browser
 from gw2aws.config import ProfileConfig
 
-SECRET = "JBSWY3DPEHPK3PXP"
+SECRET = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"
 
 
 def test_localise_adds_hl_en():
@@ -55,6 +55,16 @@ def test_totp_provider_without_url_or_prompt_errors():
 def test_totp_provider_rejects_non_totp_uri():
     with pytest.raises(ValueError, match="not a TOTP"):
         browser.TotpProvider(f"otpauth://hotp/AWS?secret={SECRET}&counter=0")
+
+
+def test_totp_provider_rejects_a_too_short_secret():
+    with pytest.raises(ValueError, match=r"not usable.*112 bits"):
+        browser.TotpProvider("otpauth://totp/AWS?secret=JBSWY3DPEHPK3PXP")
+
+
+def test_totp_provider_rejects_a_malformed_url():
+    with pytest.raises(ValueError, match="not usable"):
+        browser.TotpProvider("not a url")
 
 
 def _record(message: str) -> logging.LogRecord:
