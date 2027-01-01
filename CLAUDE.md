@@ -23,8 +23,6 @@ mise run ty                   # type-check (uvx ty check)
 mise run pre-commit           # ruff + ty + pymarkdown + pyproject-fmt
 mise run ci                   # pre-commit + pytest-cov
 mise run build-binary         # PyInstaller standalone binary into dist/
-mise run renovate-validate    # check .github/renovate.json
-mise run renovate-dry-run     # report what Renovate would raise, changing nothing
 ```
 
 Renovate (`.github/renovate.json`) raises the action and image digests, the tools in `mise.toml` and `uv.lock` once a month. The tool versions in `mise.toml` are exact for its sake: it leaves a tool set to `latest` alone.
