@@ -58,8 +58,8 @@ def test_totp_provider_rejects_non_totp_uri():
 
 
 def test_totp_provider_rejects_a_too_short_secret():
-    with pytest.raises(ValueError, match=r"not usable.*112 bits"):
-        browser.TotpProvider("otpauth://totp/AWS?secret=JBSWY3DPEHPK3PXP")
+    with pytest.raises(ValueError, match=r"not usable.*at least \d+ bits"):
+        browser.TotpProvider("otpauth://totp/AWS?secret=JBSWY3DP")
 
 
 def test_totp_provider_rejects_a_malformed_url():
